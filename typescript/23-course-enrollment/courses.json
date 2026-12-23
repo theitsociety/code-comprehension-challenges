@@ -1,0 +1,12 @@
+[
+  {"code": "CS101", "title": "Intro to Programming", "capacity": 3, "prerequisites": [],
+   "meetings": [["Mon", "9:00", "10:15"], ["Wed", "9:00", "10:15"]]},
+  {"code": "CS201", "title": "Data Structures", "capacity": 2, "prerequisites": ["CS101"],
+   "meetings": [["Tue", "13:00", "14:15"], ["Thu", "13:00", "14:15"]]},
+  {"code": "MATH120", "title": "Calculus I", "capacity": 3, "prerequisites": [],
+   "meetings": [["Mon", "10:00", "11:15"], ["Wed", "10:00", "11:15"]]},
+  {"code": "ART105", "title": "Drawing Basics", "capacity": 2, "prerequisites": [],
+   "meetings": [["Tue", "13:30", "15:00"]]},
+  {"code": "HIST110", "title": "World History", "capacity": 2, "prerequisites": [],
+   "meetings": [["Fri", "11:00", "12:15"]]}
+]

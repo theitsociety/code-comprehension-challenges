@@ -1,0 +1,15 @@
+2026-01-05T10:00:01Z svc=checkout method=POST path=/api/orders status=201 latency=120ms
+2026-01-05T10:00:02Z svc=checkout method=GET path=/api/orders/17 status=200 latency=35ms
+2026-01-05T10:00:02Z svc=search method=GET path=/api/search status=200 latency=80ms
+2026-01-05T10:00:03Z svc=legacy-billing method=POST path=/api/invoices status=200 latency=1.8s
+2026-01-05T10:00:03Z svc=checkout method=POST path=/api/orders status=201 latency=140ms
+2026-01-05T10:00:04Z svc=search method=GET path=/api/search status=500 latency=15ms
+2026-01-05T10:00:04Z healthcheck ok
+2026-01-05T10:00:05Z svc=legacy-billing method=POST path=/api/invoices status=200 latency=2.4s
+2026-01-05T10:00:05Z svc=checkout method=GET path=/api/orders/18 status=200 latency=40ms
+2026-01-05T10:00:06Z svc=search method=GET path=/api/search status=200 latency=95ms
+2026-01-05T10:00:06Z svc=legacy-billing method=POST path=/api/invoices status=200 latency=950ms
+2026-01-05T10:00:07Z svc=checkout method=POST path=/api/orders status=201 latency=4.2s
+2026-01-05T10:00:08Z svc=search method=GET path=/api/search status=200 latency=70ms
+2026-01-05T10:00:08Z svc=checkout method=GET path=/api/orders/19 status=404 latency=12ms
+2026-01-05T10:00:09Z svc=legacy-billing method=POST path=/api/invoices status=200 latency=2.1s

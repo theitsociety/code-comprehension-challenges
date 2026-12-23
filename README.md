@@ -1,7 +1,9 @@
 # Code comprehension challenges
 
-Small Python codebases for practising the **code comprehension** part of AI-enabled coding interviews, used by the
+Small codebases, in Python and TypeScript, for practising the **code comprehension** part of AI-enabled coding interviews, used by the
 IT Society practice interviewer at itsociety.org/practice.
+
+Python versions are in the top folders; the same challenges in TypeScript are in [`typescript/`](typescript).
 
 | Folder | Topic | Level |
 |---|---|---|
@@ -64,8 +66,9 @@ IT Society practice interviewer at itsociety.org/practice.
 ## How a session works
 1. In #ai-engineering on the IT Society Discord, ask Smarty for code comprehension practice. You get a private
    link to itsociety.org/practice.
-2. The page opens one of these folders in a browser editor, where you can run `main.py` and the tests. You can
-   also clone this repo and run `python3 main.py` and `python3 -m unittest` locally (Python 3.10+, no dependencies).
+2. Choose Python or TypeScript. The page opens one of these folders in a browser editor, where you can run the
+   program and its tests. You can also clone this repo and run them locally, without dependencies: `python3 main.py`
+   and `python3 -m unittest` (Python 3.10+), or `node main.ts` and `node --test` (Node.js 22.18+).
 3. Take about 3 minutes to orient yourself, then say you're ready. The interviewer asks questions one at a time:
    structure, entry point, data model, data flow, a bug, and its fix. About 10–15 minutes.
 4. You get structured feedback at the end.
@@ -73,4 +76,16 @@ IT Society practice interviewer at itsociety.org/practice.
 Tip: narrate what you notice, use real class and function names, and back every claim with the code. Using an AI
 assistant is fine, as in real AI-enabled interviews, but verify what it tells you.
 
-Every folder contains a deliberate bug. Please don't post solutions in public channels.
+## Spoilers: `INTERVIEWER.md`
+Every folder contains a deliberate bug. Its `INTERVIEWER.md` holds the question plan, the answer key, hints and
+common mistakes. **Practise first, then read it.** These challenges are for practice only, not for real interviews.
+
+## Changing or adding a challenge
+This repo is what the practice page uses: the website reads it at every build (every 6 hours, or on request).
+- Change the code or `INTERVIEWER.md` in a pull request. Keep the Python and the TypeScript version in step.
+- A new challenge is a folder `NN-name/` (Python) or `typescript/NN-name/` with the code, a `README.md` for the
+  candidate and an `INTERVIEWER.md` in the same format as the others: the title line
+  `# NN · Name — Language · Level`, `**Pitch:**`, then the sections `Question plan`, `Answer key`, `Hints` and
+  `Common mistakes`. All files stay directly in the folder.
+- The page offers a challenge when its row in the Notion database *Practice Challenges* is Active and the row's
+  *Repo folder* points to the folder.
