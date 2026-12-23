@@ -76,4 +76,16 @@ Python versions are in the top folders; the same challenges in TypeScript are in
 Tip: narrate what you notice, use real class and function names, and back every claim with the code. Using an AI
 assistant is fine, as in real AI-enabled interviews, but verify what it tells you.
 
-Every folder contains a deliberate bug. Please don't post solutions in public channels.
+## Spoilers: `INTERVIEWER.md`
+Every folder contains a deliberate bug. Its `INTERVIEWER.md` holds the question plan, the answer key, hints and
+common mistakes. **Practise first, then read it.** These challenges are for practice only, not for real interviews.
+
+## Changing or adding a challenge
+This repo is what the practice page uses: the website reads it at every build (every 6 hours, or on request).
+- Change the code or `INTERVIEWER.md` in a pull request. Keep the Python and the TypeScript version in step.
+- A new challenge is a folder `NN-name/` (Python) or `typescript/NN-name/` with the code, a `README.md` for the
+  candidate and an `INTERVIEWER.md` in the same format as the others: the title line
+  `# NN · Name — Language · Level`, `**Pitch:**`, then the sections `Question plan`, `Answer key`, `Hints` and
+  `Common mistakes`. All files stay directly in the folder.
+- The page offers a challenge when its row in the Notion database *Practice Challenges* is Active and the row's
+  *Repo folder* points to the folder.
