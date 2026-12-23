@@ -9,7 +9,7 @@
 3. **Trace.** "The header says `32:10`. How does `party.totalDuration()` get there, step by step?"
 4. **Bug.** "Look at the smart shuffle with seed 7. Is it doing what the README promises?"
 5. **Fix.** "What would you change? Paste the lines."
-6. **Tests.** "`playlist.test.ts` passes and has two shuffle tests. Why didn't they catch this, and what test would you add?"
+6. **Tests.** "`playlist.test.ts` passes and has three tests that shuffle. Why didn't they catch this, and what test would you add?"
 
 ## Answer key
 
@@ -20,7 +20,7 @@
 4. **Bug:** in `smartShuffle` (`shuffle.ts`) the loop's condition uses the wrong variable: `song.artist !== last?.artist` checks `song` (which is always `pool[0]`) instead of `candidate`. So every candidate gets the same answer: if `pool[0]`'s artist differs from the last one it's picked, and if not, nothing else is tried and `song` stays `pool[0]` anyway. The "smart" part never does anything; the result is just the plain random order from `shuffle`. In the seed 7 output, Mark Ronson plays twice in a row (Uptown Funk, then Valerie) although other artists were still left.
 5. **Accepted fixes:** `if (candidate.artist !== last?.artist) {`. Any equivalent rewrite (e.g. replacing the loop with `const song = pool.find((s) => s.artist !== last?.artist) ?? pool[0];`) is fine.
    - Not a fix: changing the seed (hides it for one playlist), or reshuffling until there are no repeats (may never end, and changes the seeded order).
-6. The shuffle tests only check that every song is still there once (the length and the set of songs) and that the same seed gives the same order. Both hold for a plain shuffle. The 3-song setup has three different artists, so a repeat can't even happen. Add: a playlist with several songs by the same artists → after `shuffled(seed)`, no two neighbours share an artist (unless only that artist's songs are left), for a few seeds.
+6. The shuffle tests only check that every song is still there once (the length and the set of songs) and that the same seed gives the same order. Both hold for a plain shuffle. The 3-song setup has three different artists, so a repeat can't even happen. The one-artist test does have a repeat, but there it is allowed (nothing else is left), and it only checks the length. Add: a playlist with several songs by the same artists → after `shuffled(seed)`, no two neighbours share an artist (unless only that artist's songs are left), for a few seeds.
 
 ## Hints
 

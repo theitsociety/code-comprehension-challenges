@@ -32,4 +32,4 @@
 - Blaming `nextOpen` (it skips weekends correctly) or `isBreached`.
 - Blaming the escalation rule in `tickets.ts`: escalating overdue tickets is right, the deadlines are wrong.
 - Thinking T-104's Tuesday deadline is a bug: 16 business hours from Monday 09:00 is Tuesday 17:00.
-- A fix that only handles Saturday (`+ 2 days` if Saturday) but not a deadline that spans more than one weekend day, or that hard-codes Friday.
+- Not a mistake: a special case for the weekend. `+ 2 days` if the rollover lands on Saturday, or `+ 3 days` from Friday, gives correct deadlines here. Accept it, but reusing `nextOpen` is cleaner, because it keeps the weekend rule in one place.

@@ -31,5 +31,5 @@
 
 - Blaming `overlaps` or `allSlots`: the slot maths is right (Grace's refusal is correct).
 - Blaming `firstFree`: it just takes the first entry of `free()`; the array is already wrong.
-- Concluding the cancellation "didn't work" because Tom is gone from the schedule: it did; only the free-slot lookup ignores the status.
+- Concluding the cancellation "didn't work" because 9:30 isn't free again: it did (Tom is gone from the schedule); only the free-slot lookup ignores the status.
 - Fixing only `schedule()` or the printing in `main`.

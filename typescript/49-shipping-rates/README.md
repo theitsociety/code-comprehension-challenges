@@ -1,7 +1,7 @@
 # 49 · Shipping rates (easy)
 
 The checkout of a small online store works out shipping. Items ship from two warehouses, so a cart can become
-more than one parcel; each parcel is priced by its weight bracket and the destination zone, and orders over $50
+more than one parcel; each parcel is priced by its weight bracket and the destination zone, and orders from $50
 ship free within the country. `main.ts` quotes shipping for four customers' carts.
 
 Run it: `node main.ts` · tests: `node --test` (Node.js 22.18+, no dependencies).
