@@ -19,7 +19,7 @@
 3. `divmod(9, 7)` → 1 week, 2 days: 1 × $450 + min(2 × $78 = $156, $450) = $606. Extras: GPS $6 × 9 days = $54. Follow-up: late = 0:30 = 1800 s ≤ `GRACE_SECONDS` (3540), so `late_days` returns 0 and the fee is $0.
 4. **Bug:** `return_car` in `rentals.py` uses `late.seconds`, which is only the **seconds part** of a `timedelta` (0 to 86399): the whole days are in `late.days`. Ines was due Sat 09 May 10:00 and returned Sun 10 May 14:00, 1 day 4 hours late (100,800 s), but `late.seconds` is 14,400 (4 hours). `pricing.late_days` then charges `ceil(14400 / 86400)` = **1** extra day instead of **2**: late fee $60 instead of $120 (2 × ($52 + $8 child seat)), total $360 instead of $420. Anyone more than a day late is under-charged; someone exactly 2 days late would pay nothing.
 5. **Accepted fixes:** `late_seconds = int(late.total_seconds()) if late > timedelta(0) else 0` (or `late.days * 86400 + late.seconds`); or pass the `timedelta` to pricing and use `total_seconds()` there. Not a fix: changing `math.ceil` or `DAY_SECONDS` in `pricing.py`: the information about whole days is already lost before pricing sees it.
-6. The only late test is 3 hours late (`2026-05-06 13:00` vs due `10:00`), where `.seconds` and `total_seconds()` agree; nothing is tested at a day or more. Add: return 1 day 4 hours late → `late_days == 2` and the fee = 2 × (daily + extras); and exactly 2 days late → 2.
+6. The only late test is 3 hours late (`2026-05-06 13:00` vs due `10:00`), where `.seconds` and `total_seconds()` agree; `late_days` itself is only tested with 45 minutes, and nothing is tested at a day or more. Add: return 1 day 4 hours late → `late_days == 2` and the fee = 2 × (daily + extras); and exactly 2 days late → 2.
 
 ## Hints
 

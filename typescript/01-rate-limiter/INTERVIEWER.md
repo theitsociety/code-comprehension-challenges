@@ -20,7 +20,7 @@
 3. First 5 → 200 (bucket 5 → 0), last 2 → 429 (elapsed 0, no refill). Output confirms: bob 5 allowed / 2 rejected.
 4. **Bug:** `refill` adds `elapsed * this.refillPerSec` **without capping at capacity**. alice idles 60 s → tokens = 4 + 60 = 64, so all 20 requests at t=61 pass. A free customer should get at most 5 in a burst.
 5. **Accepted fixes:** `bucket.tokens = Math.min(this.capacity, bucket.tokens + elapsed * this.refillPerSec)` (or an equivalent cap after the addition). With the fix alice gets 5 × 200 and 15 × 429 at t=61 (6 allowed / 15 rejected in the summary, with her request at t=1).
-   - Side-effect check: none; `remaining()` also becomes correct.
+   - Side-effect check: none; `remaining()` no longer goes above capacity (it still shows the tokens at the key's last request, because it doesn't refill).
 6. The tests only cover a burst from a fresh bucket and a short refill; nothing idles longer than capacity / rate seconds. Add: drain, idle e.g. 60 s, burst 20 → expect exactly 5 allowed. Strong candidates connect it to the pricing-page comment in `plans.ts` ("never gets more than 5 requests through in one burst"): that comment is the spec the code breaks.
 
 ## Hints

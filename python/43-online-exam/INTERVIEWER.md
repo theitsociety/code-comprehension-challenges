@@ -25,7 +25,7 @@
 ## Hints
 
 - Q3 → H1: "Start in `score_question` for the multi kind: what does `chosen` contain for 'A, C, D'?" H2: "For lateness: when does the exam end, and how is 6 min 20 s turned into minutes?"
-- Q4 → H1: "deniz's answers to Q3–Q5 are the same as ayse's. Why are her points 0 there?" H2: "Step through `grade` with her answers: what happens at Q2?"
+- Q4 → H1: "deniz's answers to Q3–Q5 are worth the same as ayse's. Why are her points 0 there?" H2: "Step through `grade` with her answers: what happens at Q2?"
 
 ## Common mistakes
 

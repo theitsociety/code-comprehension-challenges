@@ -18,7 +18,7 @@
 2. `_on_hand` = physically in the warehouse; `_reserved` = promised to pending orders; `available = on_hand − reserved`. `reserve` raises reserved; `ship` → `commit` lowers both; `cancel` → `release` lowers reserved.
 3. The loop reserved `monitor: 1` first, then `mouse: 4` failed (only 3 available). The `except` block releases everything in `reserved` (the monitor), then re-raises. Monitor ends at 2 / 0 / 2. No order is created.
 4. **Bug:** `OrderService.cancel` doesn't check the status. Cancelling the already **SHIPPED** A001 releases units that were already committed: reserved goes to −3 / −2 and available rises above what's physically there (mouse shows 5 available with 3 on hand). Order A002 then sells 5 mice → on_hand −2: oversold. Cancelling twice would do the same.
-5. **Accepted fixes:** in `cancel`, only release when `order.status == "PENDING"`; raise (or no-op) for SHIPPED / CANCELLED, like `ship` does. Optional extra: guard `release` against going below zero (defensive, not a substitute for the status check).
+5. **Accepted fixes:** in `cancel`, only release when `order.status == "PENDING"`; raise (or no-op) for SHIPPED / CANCELLED, like `ship` does. Optional extra: guard `release` against going below zero (defensive, not a substitute for the status check). With the fix, the stock doesn't change when A001 is cancelled. `main.py` then stops with a traceback, which is expected and not a flaw in the fix: at `shop.cancel(a.id)` if their `cancel` raises, or at `shop.place({"mouse": 5})` with `OutOfStock: mouse: wanted 5, only 3 available` if it does nothing.
    - Side-effect check: what should happen to cancelling a shipped order? (a return / refund flow, not a release).
 6. Tests cover place, rejected-order rollback, ship, and cancelling a **pending** order, never cancelling a shipped or already-cancelled one. Add: place → ship → cancel → expect an error (or no change) and stock unchanged; and cancel twice. Bonus: an invariant check (reserved ≥ 0, on_hand ≥ 0) after every operation.
 
@@ -31,5 +31,5 @@
 ## Common mistakes
 
 - Blaming `commit` or `available()`.
-- Fixing by clamping reserved at 0 only: stock still comes out wrong for shipped orders' units.
+- Fixing by clamping reserved at 0 only: it hides the negative numbers here, but if another pending order has reserved the same product, cancelling a shipped order still releases that order's units.
 - Missing the rollback in the rejected order.
