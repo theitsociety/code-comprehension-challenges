@@ -3,7 +3,7 @@
 Small codebases, in Python and TypeScript, for practising the **code comprehension** part of AI-enabled coding interviews, used by the
 IT Society practice interviewer at itsociety.org/practice.
 
-Python versions are in the top folders; the same challenges in TypeScript are in [`typescript/`](typescript).
+Every challenge comes in both languages, with the same bug: [`python/`](python) and [`typescript/`](typescript) have the same folders.
 
 | Folder | Topic | Level |
 |---|---|---|
@@ -83,7 +83,7 @@ common mistakes. **Practise first, then read it.** These challenges are for prac
 ## Changing or adding a challenge
 This repo is what the practice page uses: the website reads it at every build (every 6 hours, or on request).
 - Change the code or `INTERVIEWER.md` in a pull request. Keep the Python and the TypeScript version in step.
-- A new challenge is a folder `NN-name/` (Python) or `typescript/NN-name/` with the code, a `README.md` for the
+- A new challenge is a folder `python/NN-name/` or `typescript/NN-name/` with the code, a `README.md` for the
   candidate and an `INTERVIEWER.md` in the same format as the others: the title line
   `# NN · Name — Language · Level`, `**Pitch:**`, then the sections `Question plan`, `Answer key`, `Hints` and
   `Common mistakes`. All files stay directly in the folder.
